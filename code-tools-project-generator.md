@@ -112,3 +112,31 @@ data.put("daos",daos);
 ```
 
 **_className** ： 仅当列表模板文件以.java结尾的情况下，可以使用**_className**获取当前渲染类的类名。
+
+
+
+## PathUtils
+
+虽然这个类是为代码生成器内部设计，但**在代码生成场景下**，这个类中的几个方法，应该能给有需要的同学带来一点方便：
+
+**initTmpDir** - 用户目录下创建一个临时工作目录，具体路径为： ~/.iteratorfast/tmp/${UUID}
+
+**deleteDir** - 删除目录及目录下所有的文件
+
+**getRelativePaths** - 给定一个目录类型的File，返回一个该目录下所有内容的相对路径列表，该列表是有序的
+
+**getProjectDir** - 给定一个工程中的Class对象，返回该项目的根目录，这个方法在Windows系统中的IDEA环境下测试有效，其他环境尚未测试
+
+
+
+## 完整示例
+
+渲染代码 : 
+
+https://github.com/iteratefast/code-tools/blob/master/code-tools-project_generator/src/test/java/test/ProjectRenderTest.java
+
+
+
+对应的项目模板：
+
+https://github.com/iteratefast/code-tools/tree/master/code-tools-project_generator/src/test/resources/spring-boot-mvc-tpl
